@@ -1,1 +1,144 @@
 @import "tailwindcss";
+
+:root {
+  --background: #020c08;
+  --foreground: #f4f0e6;
+
+  --brand-bg-deep: #020c08;
+  --brand-bg-dark: #04160f;
+  --brand-bg-card: rgba(4, 22, 15, 0.6);
+  --brand-accent-green: #005f4c;
+  --brand-accent-gold: #c5a85c;
+  --brand-accent-light-gold: #ebd18f;
+  --brand-cream: #f4f0e6;
+  --brand-text-muted: #8b9d97;
+
+  --font-serif: var(--font-cormorant-google), 'Cormorant Garamond', Georgia, serif;
+  --font-sans: var(--font-cormorant-google), 'Cormorant Garamond', Georgia, serif;
+  --font-cursive: var(--font-cormorant-google), 'Cormorant Garamond', Georgia, serif;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+
+  --color-brand-bg-deep: var(--brand-bg-deep);
+  --color-brand-bg-dark: var(--brand-bg-dark);
+  --color-brand-bg-card: var(--brand-bg-card);
+  --color-brand-accent-green: var(--brand-accent-green);
+  --color-brand-accent-gold: var(--brand-accent-gold);
+  --color-brand-accent-light-gold: var(--brand-accent-light-gold);
+  --color-brand-cream: var(--brand-cream);
+  --color-brand-text-muted: var(--brand-text-muted);
+
+  --font-serif: var(--font-serif);
+  --font-sans: var(--font-sans);
+  --font-cursive: var(--font-cursive);
+}
+
+body {
+  background-color: var(--brand-bg-deep);
+  color: var(--brand-cream);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+
+/* Elegant text styles */
+.serif-heading {
+  font-family: var(--font-serif);
+  letter-spacing: 0.02em;
+}
+
+.cursive-accent {
+  font-family: var(--font-cursive);
+  font-style: italic;
+  font-weight: 400;
+  color: var(--brand-accent-light-gold);
+  background: linear-gradient(135deg, #ebd18f 0%, #c5a85c 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  display: inline-block;
+}
+
+/* Animated gradient border for premium buttons */
+.btn-premium {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.75rem 2rem;
+  border-radius: 9999px;
+  background-color: var(--brand-accent-green);
+  color: var(--brand-cream);
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  overflow: hidden;
+  transition: all 0.3s ease;
+  border: 1px solid rgba(197, 168, 92, 0.2);
+}
+
+.btn-premium::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg,
+      transparent,
+      rgba(255, 255, 255, 0.15),
+      transparent);
+  transition: 0.5s;
+}
+
+.btn-premium:hover::before {
+  left: 100%;
+}
+
+.btn-premium:hover {
+  background-color: #00735c;
+  box-shadow: 0 0 20px rgba(0, 95, 76, 0.4), 0 0 0 1px rgba(197, 168, 92, 0.4);
+  transform: translateY(-1px);
+}
+
+/* Gold Outline Button */
+.btn-gold-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.75rem 2rem;
+  border-radius: 9999px;
+  background: transparent;
+  color: var(--brand-accent-gold);
+  border: 1px solid var(--brand-accent-gold);
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  transition: all 0.3s ease;
+}
+
+.btn-gold-outline:hover {
+  background: rgba(197, 168, 92, 0.08);
+  color: var(--brand-accent-light-gold);
+  border-color: var(--brand-accent-light-gold);
+  box-shadow: 0 0 15px rgba(197, 168, 92, 0.15);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--brand-bg-deep);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--brand-accent-green);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--brand-accent-gold);
+}
